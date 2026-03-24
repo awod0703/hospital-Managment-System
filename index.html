@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hospital Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Hospital Management System</h1>
+    <p class="subtitle">Patients, Doctors & Appointments — demo (localStorage)</p>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <nav>
+        <button data-view="dashboard" class="active">Dashboard</button>
+        <button data-view="patients">Patients</button>
+        <button data-view="doctors">Doctors</button>
+        <button data-view="appointments">Appointments</button>
+        <hr/>
+        <button id="exportBtn">Export JSON</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none"/>
+        <button id="importBtn">Import JSON</button>
+        <button id="resetBtn" class="danger">Reset Data</button>
+      </nav>
+    </aside>
+
+    <section class="content">
+      <!-- Dashboard -->
+      <section id="dashboard" class="view">
+        <h2>Dashboard</h2>
+        <div class="cards">
+          <div class="card">
+            <h3 id="countPatients">0</h3>
+            <p>Patients</p>
+          </div>
+          <div class="card">
+            <h3 id="countDoctors">0</h3>
+            <p>Doctors</p>
+          </div>
+          <div class="card">
+            <h3 id="countAppointments">0</h3>
+            <p>Appointments</p>
+          </div>
+        </div>
+
+        <h3>Upcoming Appointments</h3>
+        <table id="upcomingTable" class="table">
+          <thead><tr><th>When</th><th>Patient</th><th>Doctor</th><th>Reason</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- Patients -->
+      <section id="patients" class="view hidden">
+        <h2>Patients</h2>
+
+        <form id="patientForm" class="form-inline">
+          <input name="id" type="hidden" />
+          <input name="name" placeholder="Full name" required />
+          <input name="age" type="number" min="0" placeholder="Age" required />
+          <input name="gender" placeholder="Gender" />
+          <input name="phone" placeholder="Phone" />
+          <button type="submit">Save Patient</button>
+          <button type="button" id="clearPatient">Clear</button>
+        </form>
+
+        <div class="toolbar">
+          <input id="searchPatient" placeholder="Search patients by name or phone" />
+        </div>
+
+        <table id="patientsTable" class="table">
+          <thead><tr><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- Doctors -->
+      <section id="doctors" class="view hidden">
+        <h2>Doctors</h2>
+
+        <form id="doctorForm" class="form-inline">
+          <input name="id" type="hidden" />
+          <input name="name" placeholder="Full name" required />
+          <input name="specialty" placeholder="Specialty" />
+          <input name="phone" placeholder="Phone" />
+          <button type="submit">Save Doctor</button>
+          <button type="button" id="clearDoctor">Clear</button>
+        </form>
+
+        <div class="toolbar">
+          <input id="searchDoctor" placeholder="Search doctors by name or specialty" />
+        </div>
+
+        <table id="doctorsTable" class="table">
+          <thead><tr><th>Name</th><th>Specialty</th><th>Phone</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- Appointments -->
+      <section id="appointments" class="view hidden">
+        <h2>Appointments</h2>
+
+        <form id="appointmentForm" class="form-inline">
+          <input name="id" type="hidden" />
+          <select name="patientId" required></select>
+          <select name="doctorId" required></select>
+          <input name="datetime" type="datetime-local" required />
+          <input name="reason" placeholder="Reason / Notes" />
+          <button type="submit">Save Appointment</button>
+          <button type="button" id="clearAppointment">Clear</button>
+        </form>
+
+        <div class="toolbar">
+          <input id="searchAppointment" placeholder="Search appointments (patient/doctor/reason)" />
+          <select id="filterDate">
+            <option value="all">All</option>
+            <option value="today">Today</option>
+            <option value="week">Next 7 days</option>
+          </select>
+        </div>
+
+        <table id="appointmentsTable" class="table">
+          <thead><tr><th>When</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <small>Demo HMS • Data stored locally in your browser (localStorage)</small>
+  </footer>
+
+  <template id="confirmTemplate">
+    <div class="confirm-overlay">
+      <div class="confirm-box">
+        <p id="confirmText"></p>
+        <div class="confirm-actions">
+          <button id="confirmYes">Yes</button>
+          <button id="confirmNo">No</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

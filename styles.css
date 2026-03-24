@@ -1,0 +1,82 @@
+/* Basic responsive styling for the HMS demo */
+:root{
+  --bg:#f5f7fb;
+  --panel:#ffffff;
+  --accent:#2b7cf6;
+  --danger:#d9534f;
+  --muted:#6c757d;
+  --glass: rgba(43,124,246,0.06);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,#eef4ff 0%,var(--bg) 100%);
+  color:#111827;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+header{
+  padding:18px 24px;
+  background:var(--panel);
+  box-shadow:0 1px 0 rgba(16,24,40,0.04);
+}
+header h1{margin:0;font-size:20px}
+header .subtitle{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+main{display:flex;flex:1;padding:18px;gap:16px}
+.sidebar{width:220px;flex-shrink:0}
+.sidebar nav{
+  background:var(--panel);
+  border-radius:10px;
+  padding:12px;
+  box-shadow:0 6px 18px rgba(11,24,40,0.04);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.sidebar button{
+  background:transparent;border:0;padding:10px;border-radius:8px;text-align:left;cursor:pointer;font-weight:600;color:#0f1724;
+}
+.sidebar button:hover{background:var(--glass)}
+.sidebar button.active{background:var(--accent);color:white}
+.sidebar .danger{background:transparent;color:var(--danger);font-weight:700}
+
+.content{flex:1;min-width:0}
+.view{background:var(--panel);padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(11,24,40,0.04);margin-bottom:12px}
+.hidden{display:none}
+
+.cards{display:flex;gap:12px;margin-bottom:12px}
+.card{flex:1;padding:12px;border-radius:8px;background:linear-gradient(180deg,#fff,#f8fbff);box-shadow:0 2px 8px rgba(11,24,40,0.04);text-align:center}
+.card h3{margin:0;font-size:24px}
+.table{width:100%;border-collapse:collapse;margin-top:8px}
+.table th, .table td{padding:8px 10px;border-bottom:1px solid #eef2f7;text-align:left;font-size:14px}
+.table th{color:var(--muted);font-weight:700;background:transparent}
+.form-inline{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.form-inline input, .form-inline select{padding:8px;border:1px solid #e6eef9;border-radius:8px;min-width:160px}
+.form-inline button{padding:8px 12px;border-radius:8px;border:0;background:var(--accent);color:white;cursor:pointer}
+
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.toolbar input{flex:1;padding:8px;border-radius:8px;border:1px solid #e6eef9}
+
+.actions button{margin-right:6px;padding:6px 8px;border-radius:6px;border:0;cursor:pointer}
+.actions .edit{background:#f0f9ff;color:#0b5fff}
+.actions .delete{background:#fff5f5;color:var(--danger);border:1px solid #fdecea}
+
+footer{padding:12px;text-align:center;color:var(--muted);font-size:13px}
+
+/* confirm */
+.confirm-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.4)}
+.confirm-box{background:white;padding:16px;border-radius:8px;min-width:260px;box-shadow:0 8px 30px rgba(2,6,23,0.2)}
+.confirm-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+
+/* responsive */
+@media (max-width:880px){
+  main{flex-direction:column}
+  .sidebar{width:100%}
+  .form-inline input{min-width:120px}
+}
